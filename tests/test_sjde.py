@@ -191,9 +191,14 @@ def test_full_run_refreshes_and_reuses_assessments(monkeypatch, tmp_path):
     report, _ = run(args)
     assert report["new_high_fit"] == []
     assert model_response.call_count == 1
+    config = json.loads(config_path.read_text())
+    config["reviewed_requirements"] = {"greenhouse:fixture:1": {ANALOGOUS: "UNMET"}}
+    config_path.write_text(json.dumps(config))
+    report, _ = run(args)
+    assert not report["jobs"] and "UNMET" not in json.dumps(report)
     board.return_value = {"jobs": [posting(closed=True)]}
     report, _ = run(args)
-    assert not report["jobs"] and board.call_count == 3
+    assert not report["jobs"] and board.call_count == 4
 
 
 def test_reviewed_mandatory_quote_blocks_even_when_model_omits_it():

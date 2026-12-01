@@ -4,7 +4,7 @@ import itertools
 import sys
 from pathlib import Path
 
-from .engine import (cached_assessment, evaluate, read_json, shortlist, structured,
+from .engine import (cached_assessment, eligibility, evaluate, read_json, shortlist, structured,
                      validator, write_json)
 from .evidence import profile, public_repositories
 from .model import Model
@@ -47,8 +47,9 @@ def run(args):
         "generated_at": now(), "capabilities": caps, "jobs": [],
         "source_errors": evidence_errors + errors, "evaluation_failures": 0, "new_high_fit": [],
     }
+    collected = jobs
     if args.collect_only:
-        return report, jobs
+        return report, collected
     if jobs and not evidence:
         raise ValueError("No verified capability evidence available")
     if jobs:
@@ -61,8 +62,13 @@ def run(args):
     for job in jobs:
         try:
             assessment = cached_assessment(model, job, evidence, args.cache)
+            reviewed = config.get("reviewed_requirements", {})
+            if args.public:
+                _, compliance, employment, _ = eligibility(job, assessment, reviewed)
+                if compliance == "UNMET" or employment == "INELIGIBLE":
+                    continue
             report["jobs"].append(evaluate(job, assessment, evidence,
-                                           {} if args.public else config.get("reviewed_requirements", {}),
+                                           {} if args.public else reviewed,
                                            {} if args.public else config.get("preferences", {})))
         except (OSError, ValueError, KeyError, TypeError, AttributeError, IndexError):
             report["evaluation_failures"] += 1
@@ -73,7 +79,7 @@ def run(args):
         return job["recommended"] and job["scores"]["compatibility"] >= threshold
     prior = {job["id"] for job in previous if high_fit(job)}
     report["new_high_fit"] = [job["id"] for job in report["jobs"] if high_fit(job) and job["id"] not in prior]
-    return report, jobs
+    return report, collected
 
 
 def arguments():
