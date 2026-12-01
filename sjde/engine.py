@@ -196,6 +196,9 @@ def evaluate(job, assessment, evidence, reviewed, preferences):
     for task in tasks:
         if any(item["status"] == "UNMET" and item["quote"] == task["quote"] for item in requirements):
             task.update(classification="HARD_REQUIREMENT_UNMET")
+        elif policy == "RESTRICTED" and task["classification"] == "AI_ASSISTED_FEASIBLE":
+            task.update(classification="INSUFFICIENT_EVIDENCE",
+                        rationale="Feasibility requires an AI-assisted workflow and the listing restricts AI use.")
     fit = sum(WEIGHTS[task["classification"]] for task in tasks) / len(tasks)
     confidence = sum(max((1 if evidence[key]["evidence_quality"] == "SOURCE_AND_TESTS" else .65
                           for key in task["evidence_ids"]), default=0)

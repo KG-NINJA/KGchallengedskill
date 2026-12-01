@@ -8,7 +8,7 @@ const labels = {
     review: "Needs review", capabilities: "Capability evidence", empty: "No opportunities in this view.", noReport: "No report is available. Open a generated report to see opportunities.",
     loading: "Checking sources and evaluating evidence…", failed: "Could not complete the request.", status: "Report generated", errors: "Source errors", failures: "Evaluation failures", new: "New high-fit opportunities",
     role: "Company and role", score: "Fit score", confidence: "Evidence confidence", eligibility: "Eligibility", office: "Workplace", details: "Details", apply: "Official application",
-    dates: "Posted / verified", availability: "Availability", japan: "Remote from Japan", compensation: "Compensation", mandatory: "Mandatory qualifications",
+    dates: "Posted / verified", location: "Location", availability: "Availability", japan: "Remote from Japan", compensation: "Compensation", mandatory: "Mandatory qualifications",
     tasks: "Responsibility-to-evidence map", gaps: "Skill gaps", why: "Discovery rationale", strategy: "Application strategy", questions: "Questions for the employer",
     source: "Official listing source", evidence: "Evidence", unknown: "Unknown", match: "Capability match",
   },
@@ -19,7 +19,7 @@ const labels = {
     review: "要確認", capabilities: "能力の根拠", empty: "該当する求人はありません。", noReport: "レポートがありません。生成済みレポートを開いてください。",
     loading: "求人情報と根拠を確認中…", failed: "処理を完了できませんでした。", status: "レポート作成日時", errors: "取得エラー", failures: "評価エラー", new: "新しい高適合求人",
     role: "企業・職種", score: "適合度", confidence: "根拠の確度", eligibility: "応募資格", office: "勤務形態", details: "詳細", apply: "公式応募ページ",
-    dates: "掲載日 / 確認日時", availability: "募集状況", japan: "日本からのリモート勤務", compensation: "報酬", mandatory: "必須要件",
+    dates: "掲載日 / 確認日時", location: "勤務地", availability: "募集状況", japan: "日本からのリモート勤務", compensation: "報酬", mandatory: "必須要件",
     tasks: "職務と根拠の対応", gaps: "スキルの不足", why: "発見理由", strategy: "応募方法", questions: "企業に確認すること",
     source: "求人の出典", evidence: "根拠", unknown: "不明", match: "職務への適合度",
   },
@@ -72,7 +72,7 @@ function details(job, capabilities) {
   const nextSteps = node("div");
   for (const [key, value] of [
     ["dates", shown(job.posting_date) + " / " + shown(job.last_verified)],
-    ["availability", job.availability], ["match", job.scores.capability + "%"],
+    ["availability", job.availability], ["location", job.location], ["match", job.scores.capability + "%"],
     ["japan", job.japan_remote_eligibility], ["compensation", job.compensation],
     ["policy", job.ai_compatibility], ["why", job.discovery_reason],
     ["strategy", job.assessment.strategy],

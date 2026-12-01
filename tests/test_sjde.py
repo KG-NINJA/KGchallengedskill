@@ -203,3 +203,12 @@ def test_reviewed_mandatory_quote_blocks_even_when_model_omits_it():
     })
     assert result["mandatory_compliance"] == "UNMET"
     assert not result["recommended"]
+
+
+def test_restricted_ai_policy_removes_ai_dependent_feasibility():
+    restriction = "The use of AI coding assistants is prohibited."
+    result = rank(ANALOGOUS + " " + restriction, evaluation(classification="AI_ASSISTED_FEASIBLE", ai_policy=[
+        {"quote": restriction, "practice": "prohibited"},
+    ]))
+    assert result["ai_compatibility"] == "RESTRICTED"
+    assert not result["recommended"]
