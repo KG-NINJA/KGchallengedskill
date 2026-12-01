@@ -1,0 +1,111 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1000
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1000
+    },
+    "problems": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 1000
+      },
+      "minItems": 1,
+      "maxItems": 10
+    },
+    "implementation": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1000
+    },
+    "repository_url": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1000
+    },
+    "revision": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1000
+    },
+    "files": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          },
+          "quote": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          }
+        },
+        "required": [
+          "path",
+          "quote"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "maxItems": 12
+    },
+    "evidence_quality": {
+      "enum": [
+        "SOURCE_AND_TESTS",
+        "SOURCE",
+        "UNREVIEWED"
+      ]
+    },
+    "verification_status": {
+      "enum": [
+        "SOURCE_INSPECTED",
+        "UNVERIFIED"
+      ]
+    },
+    "provenance": {
+      "enum": [
+        "INDEPENDENT",
+        "AI_ASSISTED",
+        "UNKNOWN"
+      ]
+    },
+    "limitations": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1000
+    },
+    "last_updated": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1000
+    }
+  },
+  "required": [
+    "id",
+    "description",
+    "problems",
+    "implementation",
+    "repository_url",
+    "revision",
+    "files",
+    "evidence_quality",
+    "verification_status",
+    "provenance",
+    "limitations",
+    "last_updated"
+  ],
+  "additionalProperties": false
+}

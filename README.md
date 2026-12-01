@@ -43,3 +43,7 @@ A GitHub Actions–based self-evolving repository.
 **Project:** *Walk Me to the Moon — algo Safety AI*  
 
 🔗 https://www.kaggle.com/competitions/gemini-3/writeups/walk-me-to-the-moon-algo-safety-ai
+
+## Semantic Job Discovery
+
+Compare public employer job descriptions with verifiable portfolio evidence. [Setup and operation](sjde/README.md) · [日本語](sjde/README.ja.md)
