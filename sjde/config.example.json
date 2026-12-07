@@ -1,0 +1,223 @@
+{
+  "repositories": [
+    {
+      "repository": "KGchallengedskill",
+      "inspect": [
+        "README.md"
+      ],
+      "capabilities": [
+        {
+          "id": "reporting",
+          "description": "Turn inconsistent activity records into recurring metrics and charts",
+          "problems": [
+            "Normalize historical records",
+            "Automate reporting",
+            "Compare activity over time"
+          ],
+          "implementation": "AIEO calculates effect metrics from legacy and modern inputs and produces charts.",
+          "files": [
+            {
+              "path": "scripts/aieo_effect_compose.py",
+              "quote": "def build_effect_frame"
+            },
+            {
+              "path": "tests/test_aieo_effect_compose.py",
+              "quote": "def test_build_effect_frame_accepts_mixed_legacy_timestamps_and_duplicates"
+            }
+          ],
+          "evidence_quality": "SOURCE_AND_TESTS",
+          "provenance": "UNKNOWN",
+          "limitations": "Portfolio-scale examples and regression tests. Employer operating scale is unverified."
+        }
+      ]
+    },
+    {
+      "repository": "autokaggler",
+      "inspect": [
+        "README.md"
+      ],
+      "capabilities": [
+        {
+          "id": "reproducible-pipeline",
+          "description": "Automate repeatable data preparation, modeling, and result delivery",
+          "problems": [
+            "Replace repeated manual data processing",
+            "Make experimental runs reproducible"
+          ],
+          "implementation": "Sample-data pipeline and tests for successful execution and required run metadata.",
+          "files": [
+            {
+              "path": "src/autokaggler/pipeline.py",
+              "quote": "scores = cross_val_score(pipeline, X, y, cv=cv, scoring="
+            },
+            {
+              "path": "tests/test_pipeline.py",
+              "quote": "def test_pipeline_runs_on_sample_data"
+            },
+            {
+              "path": "tests/test_pipeline.py",
+              "quote": "def test_success_result_contains_required_metadata"
+            }
+          ],
+          "evidence_quality": "SOURCE_AND_TESTS",
+          "provenance": "UNKNOWN",
+          "limitations": "Experimental tutorial data. Production ML operations and team ownership are unknown."
+        }
+      ]
+    },
+    {
+      "repository": "sonic-assistant-bridge",
+      "inspect": [
+        "README.md"
+      ],
+      "capabilities": [
+        {
+          "id": "acoustic-prototype",
+          "description": "Prototype event-driven interfaces using microphone measurements",
+          "problems": [
+            "Detect motion from changes in sound",
+            "Convert sensor observations into small events",
+            "Verify signal processing with synthetic inputs"
+          ],
+          "implementation": "Browser spectrum and Doppler analysis with synthetic tests and a mock event receiver.",
+          "files": [
+            {
+              "path": "src/dsp.js",
+              "quote": "export class DopplerDetector"
+            },
+            {
+              "path": "test/dsp.test.js",
+              "quote": "FFT locates a non-bin-centered"
+            },
+            {
+              "path": "README.md",
+              "quote": "dot is not connected"
+            },
+            {
+              "path": "docs/publication.md",
+              "quote": "npm run build:pages"
+            }
+          ],
+          "evidence_quality": "SOURCE_AND_TESTS",
+          "provenance": "UNKNOWN",
+          "limitations": "Local mock delivery. Field accuracy, hardware breadth, and production adoption are unverified."
+        }
+      ]
+    },
+    {
+      "repository": "mcp-security-evidence",
+      "inspect": [
+        "README.md"
+      ],
+      "capabilities": [
+        {
+          "id": "evidence-validation",
+          "description": "Validate submitted machine evidence against explicit limits and shared contracts",
+          "problems": [
+            "Reject malformed evidence",
+            "Check compatibility between independent data producers",
+            "Produce reproducible validation records"
+          ],
+          "implementation": "Bounded JSON verification, test artifacts, and a documented compatibility exercise.",
+          "files": [
+            {
+              "path": "src/evidence-json.ts",
+              "quote": "export const MAX_JSON_DEPTH = 20;"
+            },
+            {
+              "path": "test/evidence-json.test.mjs",
+              "quote": "duplicate top-level and escaped property names are rejected"
+            },
+            {
+              "path": "docs/compatibility-results.md",
+              "quote": "## Verification after the changes"
+            }
+          ],
+          "evidence_quality": "SOURCE_AND_TESTS",
+          "provenance": "UNKNOWN",
+          "limitations": "Submitted data only. Operational adoption and independent attribution are unverified."
+        }
+      ]
+    },
+    {
+      "repository": "openai-to-z-fuwa",
+      "inspect": [
+        "README.md"
+      ],
+      "capabilities": [
+        {
+          "id": "research-report",
+          "description": "Turn geospatial experiments into reproducible research reports",
+          "problems": [
+            "Document experimental observations",
+            "Communicate satellite image analysis",
+            "Generate reports from structured data"
+          ],
+          "implementation": "Markdown generation script and a documented NDVI analysis.",
+          "files": [
+            {
+              "path": "generate_markdown_report.py",
+              "quote": "import jinja2"
+            },
+            {
+              "path": "generated_report.md",
+              "quote": "# Obidos South NDVI Analysis"
+            },
+            {
+              "path": "generated_report.md",
+              "quote": "Auto-generated with the KG-NINJA Codex pipeline"
+            }
+          ],
+          "evidence_quality": "SOURCE",
+          "provenance": "AI_ASSISTED",
+          "limitations": "Experimental analysis. Ground truth and scientific conclusions have not been independently verified."
+        }
+      ]
+    }
+  ],
+  "boards": [
+    {
+      "provider": "greenhouse",
+      "slug": "stripe",
+      "company": "Stripe"
+    },
+    {
+      "provider": "lever",
+      "slug": "woven-by-toyota",
+      "company": "Woven by Toyota"
+    },
+    {
+      "provider": "ashby",
+      "slug": "notion",
+      "company": "Notion"
+    }
+  ],
+  "model": {
+    "provider": "ollama",
+    "base_url": "http://127.0.0.1:11434",
+    "model": "qwen2.5:7b",
+    "embedding_model": "bge-m3"
+  },
+  "limits": {
+    "boards": 12,
+    "candidates": 200,
+    "jobs": 12,
+    "calls": 35,
+    "high_fit": 70
+  },
+  "preferences": {
+    "remote": true,
+    "country": "Japan",
+    "international": true,
+    "direct_employment": true,
+    "avoid_staffing": true,
+    "ai_native": true,
+    "min_jpy_hour": 4000,
+    "languages": [
+      "Japanese",
+      "English"
+    ],
+    "outcome_oriented": true
+  },
+  "discover_public_repositories": true
+}

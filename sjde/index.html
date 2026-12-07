@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'">
+<title>Semantic Job Discovery</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<main>
+  <nav><a href="https://kg-ninja.github.io/KGchallengedskill/" data-label="portfolio">← Portfolio</a>
+    <label>Language / 言語 <select id="language"><option value="en">English</option><option value="ja">日本語</option></select></label>
+  </nav>
+  <h1 data-label="title">Semantic Job Discovery</h1>
+  <p data-label="intro">Explore open roles by the work they require and the public evidence that supports a match. Scores estimate compatibility.</p>
+  <div class="toolbar">
+    <label><span data-label="remote">Workplace</span> <select id="remote"></select></label>
+    <label><span data-label="employment">Employment</span> <select id="employment"></select></label>
+    <label><span data-label="policy">AI policy</span> <select id="policy"></select></label>
+    <button id="refresh" data-label="reload">Reload</button>
+    <label class="load"><span data-label="upload">Open report</span> <input id="import" type="file" accept=".json,application/json"></label>
+  </div>
+  <form id="manual" class="toolbar" hidden>
+    <label for="url" data-label="jobUrl">Official job URL</label>
+    <input id="url" type="url" required placeholder="https://…">
+    <button data-label="evaluate">Evaluate listing</button>
+  </form>
+  <p id="status" role="status" aria-live="polite"></p>
+  <section id="ranked"></section>
+  <section id="hidden"></section>
+  <section id="review"></section>
+  <section id="capabilities"></section>
+</main>
+</body>
+</html>
