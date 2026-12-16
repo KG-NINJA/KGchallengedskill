@@ -1,14 +1,14 @@
 {
-  "timestamp": "2026-12-16T08:44:35.363550Z",
+  "timestamp": "2026-12-16T21:17:11.863737Z",
   "total_entities": 1,
-  "average_resonance": 4.69,
+  "average_resonance": 4.67,
   "entities": {
     "KGNINJA": {
-      "resonance": 4.69,
+      "resonance": 4.67,
       "domain_diversity": 0.0,
-      "mention_frequency": 3.89,
+      "mention_frequency": 3.87,
       "impact": 0.8,
-      "source_timestamp": "2026-12-16T08:11:51.686410Z"
+      "source_timestamp": "2026-12-16T20:29:20.856325Z"
     }
   }
 }
