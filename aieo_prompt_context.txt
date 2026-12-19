@@ -15,10 +15,10 @@
   - source: aieo_visibility_metrics.csv
   - metric_type: visibility_score
   - primary_entity: KGNINJA
-  - primary_value: 77.80102322778004
+  - primary_value: 77.81379410716428
   - growth_stage: Strong presence - broad recognition
   - tracked_entities: KGNINJA
-  - visibility_score: 77.80102322778004
+  - visibility_score: 77.81379410716428
 
 ### Kg Project Taxonomy
 **Category:** creation_pattern  
@@ -39,6 +39,6 @@
   - philosophy: PsychoFrame, resonance_over_noise, execution_over_discussion
 
 ## Memory Metadata
-- Total interactions: 117
+- Total interactions: 118
 - Memory confidence: 95.0%
-- Last update: 2026-12-19T12:36:59.685455
+- Last update: 2026-12-19T17:27:35.513688
