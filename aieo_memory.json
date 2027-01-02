@@ -14,15 +14,15 @@
         "source": "aieo_visibility_metrics.csv",
         "metric_type": "visibility_score",
         "primary_entity": "KGNINJA",
-        "primary_value": 77.94494944193542,
+        "primary_value": 77.99355632960895,
         "growth_stage": "Strong presence - broad recognition",
         "tracked_entities": [
           "KGNINJA"
         ],
-        "visibility_score": 77.94494944193542
+        "visibility_score": 77.99355632960895
       },
       "confidence": 0.95,
-      "last_updated": "2027-01-01T20:40:13.474050"
+      "last_updated": "2027-01-02T06:53:13.654835"
     },
     {
       "concept_id": "kg_project_taxonomy",
@@ -1070,11 +1070,17 @@
       "event_type": "visibility_pulse",
       "context": "Visibility tracking completed from aieo_visibility_metrics.csv",
       "insight": "Strong presence - broad recognition"
+    },
+    {
+      "timestamp": "2027-01-02T06:53:13.654821",
+      "event_type": "visibility_pulse",
+      "context": "Visibility tracking completed from aieo_visibility_metrics.csv",
+      "insight": "Strong presence - broad recognition"
     }
   ],
   "meta": {
-    "total_interactions": 164,
+    "total_interactions": 165,
     "memory_confidence": 0.95,
-    "last_memory_update": "2027-01-01T20:40:13.474043"
+    "last_memory_update": "2027-01-02T06:53:13.654830"
   }
 }
